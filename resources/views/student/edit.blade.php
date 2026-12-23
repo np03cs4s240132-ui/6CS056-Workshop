@@ -1,53 +1,41 @@
-<!DOCTYPE html>
-<html>
-<head><title>Edit Student</title></head>
-<body>
-<h1>Edit Student</h1>
 
-@if($errors->any())
-<div>
-    <h3>Please fix the following errors:</h3>
-    <ul>
-        @foreach($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif
+<x-layouts.app title="Edit Student">
 
-<form action="/students/{{ $student->id }}" method="POST">
-    @csrf
-    @method('PUT')
+    <div class="mx-auto max-w-2xl">
 
-    <div>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="{{ old('name', $student->name) }}">
-    </div>
-    <br>
-    <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="{{ old('email', $student->email) }}">
-    </div>
-    <br>
-    <div>
-        <label for="phone">Phone</label>
-        <input type="text" id="phone" name="phone" value="{{ old('phone', $student->phone) }}">
-    </div>
-    <br>
-    <div>
-        <label for="address">Address</label>
-        <textarea id="address" name="address">{{ old('address', $student->address) }}</textarea>
-    </div>
-    <br>
-    <div>
-        <label for="date_of_birth">Date of Birth</label>
-        <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth', $student->date_of_birth) }}">
-    </div>
-    <br>
-    <button type="submit">Update Student</button>
-</form>
+        {{-- Page Heading --}}
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-gray-900 sm:text-3xl">Edit Student</h1>
+            <p class="mt-2 text-sm text-gray-500">
+                Update the information for this student.
+            </p>
+        </div>
 
-<br>
-<a href="/students">Back to Students</a>
-</body>
-</html>
+        {{-- Edit Student Form Card --}}
+        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+
+            <form action="{{ route('students.update', $student) }}" method="POST">
+                @csrf
+                @method('PUT')
+
+                <x-students.form :student="$student" />
+
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+
+                    <button type="submit"
+                            class="w-full rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 sm:w-auto">
+                        Update Student
+                    </button>
+
+                    <a href="{{ route('students.show', $student) }}"
+                       class="w-full rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-center text-sm font-medium text-gray-700 transition hover:bg-gray-100 sm:w-auto">
+                        Cancel
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</x-layouts.app>
